@@ -3388,7 +3388,7 @@
       ],
       "kconfig_sym": "ZWRT_BOARD_F7610UV3",
       "dts_file": "zx279133-zte-f7610uv3.dts",
-      "dts_sha256": "013230601f1bfc434d848beb831091945da391f96818ef8ef160a9a04564f42d",
+      "dts_sha256": "6e499d81a7612d6ceca46e9b8306b9152fa42b53b4d9f9e4bd93653cee785064",
       "uboot_dts_stem": "zx279133-zte-f7610uv3-uboot",
       "model": "ZTE ZXHN F7610UV3",
       "compatibles": [
@@ -3515,8 +3515,15 @@
           "role": 1
         }
       ],
-      "keys": [],
-      "reset_key_gpio": -1,
+      "keys": [
+        {
+          "name": "reset",
+          "gpio": 0,
+          "active_low": 1,
+          "source": "zwrt-dts"
+        }
+      ],
+      "reset_key_gpio": 0,
       "reset_key_active_low": 1,
       "fence_start": 24117248,
       "fence_end": 267386880,
