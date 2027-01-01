@@ -1,0 +1,8 @@
+{
+  "ext_phy_mdio_bus": 255,
+  "ext_phy_addr": 255,
+  "has_ext_lan1": 0,
+  "covers_variants": [
+    "ZTE ZXHN F7610UV3 (HW V3.0, vid=16, 256 MiB SPI-NAND, 4x 1GbE internal GE PHY MDIO0 0xa..0xd, no 2.5G port)"
+  ]
+}
