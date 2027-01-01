@@ -1,0 +1,30 @@
+name: Generate F7610UV3 board profiles (one-shot)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  gen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential device-tree-compiler python3
+      - name: Regenerate all board profiles and commit
+        run: |
+          set -euxo pipefail
+          python3 tools/zwrt_zte/zwrt_dts_to_uboot.py --uboot-root .
+          git status --porcelain
+          git config user.name "xcc360"
+          git config user.email "xcc360@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Add F7610UV3 DTS/overrides and generated U-Boot profiles"
+            git push origin HEAD:main
+          fi
