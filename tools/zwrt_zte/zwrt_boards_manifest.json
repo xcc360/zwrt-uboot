@@ -3388,7 +3388,7 @@
       ],
       "kconfig_sym": "ZWRT_BOARD_F7610UV3",
       "dts_file": "zx279133-zte-f7610uv3.dts",
-      "dts_sha256": "8ee42c37b6ae42f7d2d2c41114d460c75d3bd1d1437950b0e394e1470255faac",
+      "dts_sha256": "013230601f1bfc434d848beb831091945da391f96818ef8ef160a9a04564f42d",
       "uboot_dts_stem": "zx279133-zte-f7610uv3-uboot",
       "model": "ZTE ZXHN F7610UV3",
       "compatibles": [
