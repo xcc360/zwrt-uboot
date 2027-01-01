@@ -118,6 +118,21 @@
 		};
 	};
 
+	/* Reset button: GPIO0 (gpio0.0), active-low. Candidate derived from
+	 * the ZX279133 ZTE family (F7615TV3_4M / SK-D849L / SG350H all map
+	 * reset to GPIO 0). NOT yet confirmed on physical F7610UV3; verify
+	 * with `zwrtkey watch` on the first TTL boot and update if needed.
+	 */
+	keys {
+		compatible = "gpio-keys";
+
+		reset {
+			label = "reset";
+			linux,code = <0x198>;   /* KEY_RESTART */
+			gpios = <&gpio0 0 GPIO_ACTIVE_LOW>;
+		};
+	};
+
 	reserved-memory {
 		/*
 		 * Carve out a dedicated 32 MiB window at 0x93000000 for Wi-Fi WOE
