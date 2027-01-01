@@ -552,7 +552,7 @@ def run_tests(uimg_paths: list):
         f for f in os.listdir(prof_dir)
         if f.endswith(".h") and "BOARD_EXT_PHY_MDIO_BUS    0xffU" in open(os.path.join(prof_dir, f), encoding="utf-8").read()
     )
-    assert bus_ff == ["g7611v2.h", "sk_d849l.h"], f"Unexpected BUS=0xff profiles: {bus_ff}"
+    assert bus_ff == ["f7610uv3.h", "g7611v2.h", "sk_d849l.h"], f"Unexpected BUS=0xff profiles: {bus_ff}"
     print(f"  [PASS] MDIO0 pad isolation guard ({len(bus_ff)} internal-GEPHY-only ZX279133 profiles)")
 
     # 9. Dual-slot single-damage self-heal, data-CRC & UBI EC CRC32 guards (Issues #21/#24 & PR #22)
